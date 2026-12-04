@@ -16,19 +16,29 @@
     },
     "permissions": {
       "allow": [
-        "Bash(pnpm test *)",
-        "Bash(pnpm lint *)",
-        "Bash(pnpm build *)",
-        "Bash(pnpm run test *)",
-        "Bash(pnpm run lint *)",
-        "Bash(pnpm run build *)"
+        "Bash(pnpm install)",
+        "Bash(pnpm install --frozen-lockfile)",
+        "Bash(pnpm test)",
+        "Bash(pnpm lint)",
+        "Bash(pnpm build)",
+        "Bash(pnpm typecheck)",
+        "Bash(pnpm run test)",
+        "Bash(pnpm run lint)",
+        "Bash(pnpm run build)",
+        "Bash(pnpm run typecheck)",
+        "Bash(pnpm exec tsc --noEmit)",
+        "Bash(pnpm exec vitest *)",
+        "Bash(git status)",
+        "Bash(git diff *)",
+        "Bash(git log *)"
       ],
       "deny": [
         "Bash(git push)",
         "Bash(git push *)",
         "Bash(rm -rf *)",
         "Bash(curl * | bash*)",
-        "Bash(curl * | sh*)"
+        "Bash(curl * | sh*)",
+        "Bash(git reset --hard *)"
       ]
     },
     "attribution": {
@@ -50,7 +60,7 @@
         ]
       },
       "network": {
-        "allowedDomains": ["github.com", "google.com"],
+        "allowedDomains": ["github.com", "registry.npmjs.org", "ui.shadcn.com"],
         "allowManagedDomainsOnly": true
       }
     }

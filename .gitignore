@@ -4,3 +4,10 @@
 .env
 .env.*
 !.env.example
+
+# Local docs (temporary)
+docs/
+
+# OS / tool artifacts
+.DS_Store
+.claude/.cc-writes/
