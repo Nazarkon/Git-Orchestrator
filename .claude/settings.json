@@ -50,18 +50,13 @@
     },
     "sandbox": {
       "enabled": true,
-      "excludedCommands": ["docker *"],
-        "filesystem": {
-        "denyRead": [
-          "~/.ssh"       
-        ],
-        "allowWrite": [
-          "/tmp/build"
-        ]
-      },
-      "network": {
-        "allowedDomains": ["github.com", "registry.npmjs.org", "ui.shadcn.com"],
-        "allowManagedDomainsOnly": true
+      "filesystem": {
+          "denyRead": ["~/.ssh", "~/.aws", "~/.gnupg", "~/.npmrc", "~/.config/gh"],
+          "denyWrite": [".env", ".env.*", ".git/hooks", ".github/workflows"]
+        },
+        "network": {
+          "allowedDomains": ["github.com", "registry.npmjs.org", "ui.shadcn.com"],
+          "allowManagedDomainsOnly": true
+        }
       }
-    }
 }
