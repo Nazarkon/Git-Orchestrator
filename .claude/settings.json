@@ -38,7 +38,11 @@
         "Bash(rm -rf *)",
         "Bash(curl * | bash*)",
         "Bash(curl * | sh*)",
-        "Bash(git reset --hard *)"
+        "Bash(git reset --hard *)",
+        "Read(**/.env)",
+        "Read(**/.env.*)",
+        "Edit(**/.env)",
+        "Edit(**/.env.*)"
       ]
     },
     "attribution": {
