@@ -2,3 +2,6 @@ dist
 pnpm-lock.yaml
 docs
 .claude
+CLAUDE.md
+.notes/
+.superpowers/
