@@ -10,3 +10,13 @@ docs/
 # OS / tool artifacts
 .DS_Store
 .claude/.cc-writes/
+
+# Build / deps
+node_modules
+dist
+dist-ssr
+*.local
+*.log
+.vscode/*
+!.vscode/extensions.json
+.idea
