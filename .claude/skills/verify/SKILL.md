@@ -4,7 +4,7 @@ description: Run the project's full verification gate (typecheck, lint, test, bu
 disable-model-invocation: true
 ---
 
-Run the gate from the repo root, one command at a time, so each result is attributable. pnpm must run with the sandbox disabled (it needs its global store and the network).
+Run the gate from the repo root, one command at a time, so each result is attributable. pnpm is in `sandbox.excludedCommands`, so it already runs outside the sandbox.
 
 1. `pnpm typecheck`
 2. `pnpm lint`
