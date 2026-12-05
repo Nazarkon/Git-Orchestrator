@@ -2,6 +2,11 @@
 
 ## Features
 
+### feature-4: Workflow types and validation
+
+- **What:** Added the workflow graph types (steps are either `run` or `uses`), validation for job ids, trigger events and `needs` cycles, and a sample workflow. Covered the validation with tests.
+- **Why:** The graph-to-YAML conversion and the property inspector need one typed model and shared rules that reject workflows GitHub would refuse, such as `on: {}`, duplicate job ids or circular `needs`.
+
 ### feature-3: CI gate
 
 - **What:** Added a `Quality gate` GitHub Actions workflow that runs Typecheck, Lint, Format, Test and Build in parallel on every pull request and on pushes to `main`, plus a single `All checks passed` check to require on `main`. Added a read-only `format:check` script and pinned Node and pnpm in the repo.
