@@ -23,8 +23,6 @@
       "Bash(git log *)"
     ],
     "deny": [
-      "Bash(git push)",
-      "Bash(git push *)",
       "Bash(rm -rf *)",
       "Bash(curl * | bash*)",
       "Bash(curl * | sh*)",
@@ -56,6 +54,7 @@
   },
   "sandbox": {
     "enabled": true,
+    "excludedCommands": ["pnpm"],
     "network": {
       "allowedDomains": [
         "github.com",

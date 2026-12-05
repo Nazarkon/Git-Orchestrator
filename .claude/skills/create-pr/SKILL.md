@@ -16,7 +16,7 @@ Reviewers scan PR lists by title and decide in seconds whether to open one. A sh
 1. **Gather context**
    - `git branch --show-current`, `git status --short`, `git log main..HEAD --oneline`, `git diff main...HEAD --stat`
    - Base branch is `main` unless the user says otherwise.
-   - If there are uncommitted changes, tell the user and ask whether to commit them first. Don't commit unasked.
+   - If there are uncommitted changes, include them: commit them (stage files explicitly) before the changelog and squash steps, since everything ends up in one commit anyway. Never include secrets (`.env`, credentials).
 
 2. **Write the title**
    - Format: `<type>-<number>: <title>`, for example `feature-1: Workflow canvas` or `bugfix-1: Fix edge deletion`.
@@ -40,8 +40,10 @@ Reviewers scan PR lists by title and decide in seconds whether to open one. A sh
 
 4. **Update the changelog**: follow the `update-changelog` skill for this change and commit `CHANGELOG.md` on the branch, so the entry is part of the PR. Skip it only for types that skill doesn't record (refactor, chore, docs).
 
-5. **Push and create**
-   - Push the branch if it has no upstream: `git push -u origin <branch>`.
+5. **Squash, push and create**
+   - Squash every commit on the branch into one: `git reset --soft $(git merge-base main HEAD)`, then `git commit -m "<PR title>"`. The squashed commit message is the PR title, with the description bullets as its body.
+   - Only squash if the branch has not been pushed yet or is not shared; if it already has an upstream with commits, ask the user before rewriting history and pushing with `--force-with-lease`.
+   - Push the branch: `git push -u origin <branch>` (`--force-with-lease` only if the user agreed to rewrite pushed history).
    - Create the PR with `gh pr create --base main --title "<title>" --body "$(cat <<'EOF' ... EOF)"`, using a heredoc so the markdown stays intact.
    - Never merge the PR.
 
