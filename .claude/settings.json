@@ -1,66 +1,86 @@
 {
-    "$schema": "https://json.schemastore.org/claude-code-settings.json",
-    "hooks": {
-      "PreToolUse": [
-        {
-          "matcher": "Bash|Read|Edit|Write|NotebookEdit|Grep|Glob",
-          "hooks": [
-            {
-              "type": "command",
-              "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/block-env-access.js\"",
-              "statusMessage": "Checking for .env access..."
-            }
-          ]
-        }
-      ]
-    },
-    "permissions": {
-      "allow": [
-        "Bash(pnpm install)",
-        "Bash(pnpm install --frozen-lockfile)",
-        "Bash(pnpm test)",
-        "Bash(pnpm lint)",
-        "Bash(pnpm build)",
-        "Bash(pnpm typecheck)",
-        "Bash(pnpm run test)",
-        "Bash(pnpm run lint)",
-        "Bash(pnpm run build)",
-        "Bash(pnpm run typecheck)",
-        "Bash(pnpm exec tsc --noEmit)",
-        "Bash(pnpm exec vitest *)",
-        "Bash(git status)",
-        "Bash(git diff *)",
-        "Bash(git log *)"
-      ],
-      "deny": [
-        "Bash(git push)",
-        "Bash(git push *)",
-        "Bash(rm -rf *)",
-        "Bash(curl * | bash*)",
-        "Bash(curl * | sh*)",
-        "Bash(git reset --hard *)",
-        "Read(**/.env)",
-        "Read(**/.env.*)",
-        "Edit(**/.env)",
-        "Edit(**/.env.*)"
-      ]
-    },
-    "attribution": {
-        "commit": "",
-        "pr": ""
-    },
-    "worktree": {
-        "symlinkDirectories": ["node_modules"]
-    },
-    "sandbox": {
-      "enabled": true,
-      "filesystem": {
-          "denyRead": ["~/.ssh", "~/.aws", "~/.gnupg", "~/.npmrc", "~/.config/gh"],
-          "denyWrite": [".env", ".env.*", ".git/hooks", ".github/workflows"]
-        },
-        "network": {
-          "allowedDomains": ["github.com", "registry.npmjs.org", "ui.shadcn.com"],
-          "allowManagedDomainsOnly": true
-        }
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "attribution": {
+    "commit": "",
+    "pr": ""
+  },
+  "permissions": {
+    "allow": [
+      "Bash(pnpm install)",
+      "Bash(pnpm install --frozen-lockfile)",
+      "Bash(pnpm test)",
+      "Bash(pnpm lint)",
+      "Bash(pnpm build)",
+      "Bash(pnpm typecheck)",
+      "Bash(pnpm run test)",
+      "Bash(pnpm run lint)",
+      "Bash(pnpm run build)",
+      "Bash(pnpm run typecheck)",
+      "Bash(pnpm exec tsc --noEmit)",
+      "Bash(pnpm exec vitest *)",
+      "Bash(git status)",
+      "Bash(git diff *)",
+      "Bash(git log *)"
+    ],
+    "deny": [
+      "Bash(git push)",
+      "Bash(git push *)",
+      "Bash(rm -rf *)",
+      "Bash(curl * | bash*)",
+      "Bash(curl * | sh*)",
+      "Bash(git reset --hard *)",
+      "Read(**/.env)",
+      "Read(**/.env.*)",
+      "Edit(**/.env)",
+      "Edit(**/.env.*)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|Read|Edit|Write|NotebookEdit|Grep|Glob",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/block-env-access.js\"",
+            "statusMessage": "Checking for .env access..."
+          }
+        ]
       }
+    ]
+  },
+  "worktree": {
+    "symlinkDirectories": [
+      "node_modules"
+    ]
+  },
+  "sandbox": {
+    "enabled": true,
+    "network": {
+      "allowedDomains": [
+        "github.com",
+        "registry.npmjs.org",
+        "ui.shadcn.com"
+      ],
+      "allowManagedDomainsOnly": true
+    },
+    "filesystem": {
+      "denyWrite": [
+        ".env",
+        ".env.*",
+        ".git/hooks",
+        ".github/workflows"
+      ],
+      "denyRead": [
+        "~/.ssh",
+        "~/.aws",
+        "~/.gnupg",
+        "~/.npmrc",
+        "~/.config/gh"
+      ]
+    }
+  },
+  "enabledPlugins": {
+    "superpowers@anthropic-plugin-directory": true
+  }
 }
