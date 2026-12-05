@@ -10,18 +10,19 @@ Spec: `docs/specs/workflow-canvas-spec.md`. Plan: `docs/superpowers/plans/2026-1
 
 ## Tools
 
-pnpm, Vite, React, TypeScript (strict, pinned `~5.9`), Tailwind v4, shadcn/ui, `@xyflow/react`, Zustand, `yaml`, Monaco, ESLint + Prettier, Vitest + Testing Library.
+pnpm, Vite, React, TypeScript (strict), Tailwind, shadcn/ui, `@xyflow/react`, Zustand, `yaml`, Monaco, ESLint + Prettier, Vitest + Testing Library. Exact versions live in `package.json`.
 
 ## Commands
 
-- `pnpm dev` / `pnpm build` / `pnpm typecheck` / `pnpm lint` / `pnpm test` / `pnpm format`
-- Full gate (must pass after every plan task): `pnpm typecheck && pnpm lint && pnpm test && pnpm build`
-- Single test: `pnpm exec vitest run tests/path/file.test.ts`
-- Run `pnpm` with the sandbox disabled (it needs its global store and the network).
+- Scripts live in `package.json`: read it for exact command names rather than trusting this file. Reason: this list goes stale; `package.json` can't.
+- Full gate: `pnpm typecheck && pnpm lint && pnpm test && pnpm build`. After each change run the checks that cover what you touched; run the full gate before a commit that closes a task. Reason: the gate is the contract, but running it on every small edit wastes minutes.
+- To run one test, pass its path to vitest: `pnpm exec vitest run <path>`.
+- `pnpm` needs its global store and network access. If it fails with a permission or network error under the sandbox, retry with the sandbox disabled.
 
 ## Workflow
 
-- Work through the plan task by task, in order, on a `feature/<n>-<slug>` or `bugfix/<n>-<slug>` branch. No worktrees.
+- Work from the active plan in `docs/superpowers/plans/` when one exists, task by task in order (later tasks depend on earlier ones). Otherwise agree the scope with the user first.
+- Branch per ticket: `feature/<n>-<slug>` or `bugfix/<n>-<slug>`. For work without a ticket, ask for a name instead of inventing a number. No worktrees.
 - Commit each task with the message the plan gives. Stage files explicitly.
 - When a ticket is done: `/record-decisions`, `/update-changelog`, then `/create-pr` (title like `feature-1: Title`).
 - Only push through `/create-pr`, which squashes the branch into one commit, pushes it and opens the PR. Never push otherwise, and never merge.
