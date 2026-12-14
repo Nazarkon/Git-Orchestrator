@@ -2,6 +2,11 @@
 
 ## Features
 
+### feature-5: Graph operations
+
+- **What:** Added the pure functions that edit a workflow: add, remove and rename jobs, add, edit, reorder and remove steps, add and remove `needs` dependencies, change the trigger and move nodes. Covered them with tests, including that inputs are never mutated.
+- **Why:** The store and the inspector need one place that enforces the workflow rules, so the UI cannot produce a workflow GitHub would reject. A job always keeps one step, the trigger always keeps one event, and `needs` can never form a cycle. Renaming a job keeps `needs` and layout in sync.
+
 ### feature-4: Workflow types and validation
 
 - **What:** Added the workflow graph types (steps are either `run` or `uses`), validation for job ids, trigger events and `needs` cycles, and a sample workflow. Covered the validation with tests.
