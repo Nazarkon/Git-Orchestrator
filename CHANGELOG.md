@@ -2,6 +2,11 @@
 
 ## Features
 
+### feature-7: Canvas
+
+- **What:** Added the workflow canvas with a trigger node, job nodes and a toolbar to add jobs and fit the view. Jobs can be connected, moved, selected and deleted, replacing the Vite template screen.
+- **Why:** The workflow needs to be designed visually, as a graph that stays derived from the shared document, before the inspector and the YAML preview are built on top of it.
+
 ### feature-6: Store and flow selectors
 
 - **What:** Added the Zustand store that holds the workflow and the current selection, and the selectors that turn it into React Flow nodes and edges, including the derived trigger arrows. Covered both with tests.
