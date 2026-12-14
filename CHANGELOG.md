@@ -2,6 +2,11 @@
 
 ## Features
 
+### feature-6: Store and flow selectors
+
+- **What:** Added the Zustand store that holds the workflow and the current selection, and the selectors that turn it into React Flow nodes and edges, including the derived trigger arrows. Covered both with tests.
+- **Why:** The canvas and the inspector need one shared state that applies the workflow rules, so an edit in one shows up in the other.
+
 ### feature-5: Graph operations
 
 - **What:** Added the pure functions that edit a workflow: add, remove and rename jobs, add, edit, reorder and remove steps, add and remove `needs` dependencies, change the trigger and move nodes. Covered them with tests, including that inputs are never mutated.
