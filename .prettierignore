@@ -5,3 +5,4 @@ docs
 CLAUDE.md
 .notes/
 .superpowers/
+tests/schema/
