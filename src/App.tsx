@@ -1,5 +1,6 @@
 import { WorkflowCanvas } from '@/canvas/WorkflowCanvas'
 import { Toaster } from '@/components/ui/sonner'
+import { PropertyInspector } from '@/inspector/PropertyInspector'
 
 function App() {
   return (
@@ -7,7 +8,10 @@ function App() {
       <div className="min-w-0 flex-1">
         <WorkflowCanvas />
       </div>
-      <aside aria-label="Inspector" className="w-96 shrink-0 border-l" />
+      {/* `nokey` keeps Delete and Backspace in here from removing the canvas selection. */}
+      <aside aria-label="Inspector" className="nokey w-96 shrink-0 overflow-y-auto border-l p-4">
+        <PropertyInspector />
+      </aside>
       <Toaster theme="light" />
     </main>
   )

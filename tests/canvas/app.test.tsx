@@ -24,3 +24,22 @@ describe('App', () => {
     expect(screen.getByRole('button', { name: 'Fit view' })).toBeInTheDocument()
   })
 })
+
+describe('App inspector', () => {
+  beforeEach(() => useWorkflowStore.getState().resetToSample())
+  afterEach(cleanup)
+
+  it('shows the inspector for the selected job', () => {
+    useWorkflowStore.getState().select('lint')
+    render(<App />)
+    expect(screen.getByRole('textbox', { name: 'Job id' })).toHaveValue('lint')
+  })
+
+  it('does not delete the selected job on Backspace from an inspector button', async () => {
+    useWorkflowStore.getState().select('lint')
+    render(<App />)
+    screen.getByRole('button', { name: 'Add run step' }).focus()
+    await userEvent.keyboard('{Backspace}')
+    expect(useWorkflowStore.getState().jobs.lint).toBeDefined()
+  })
+})

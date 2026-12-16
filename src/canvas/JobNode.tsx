@@ -3,14 +3,8 @@ import { cn } from 'cn'
 import { Badge } from '@/components/ui/badge'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import type { JobNodeData } from '@/workflow/selectors'
-import type { Step } from '@/workflow/types'
+import { stepLabel } from '@/workflow/stepLabel'
 import { useWorkflowStore } from '@/workflow/useWorkflowStore'
-
-function stepLabel(step: Step): string {
-  if (step.name) return step.name
-  const fallback = step.kind === 'uses' ? step.uses : step.run.split('\n')[0]
-  return fallback || 'Empty step'
-}
 
 export function JobNode({ data, selected }: NodeProps<Node<JobNodeData, 'job'>>) {
   const { jobId, job } = data
