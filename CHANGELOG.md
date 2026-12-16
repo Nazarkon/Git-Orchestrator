@@ -2,6 +2,11 @@
 
 ## Features
 
+### feature-9: YAML generation
+
+- **What:** Added the conversion from the workflow graph to GitHub Actions YAML, leaving canvas-only data out. Tests check the output against the SchemaStore workflow schema and that tricky strings survive unchanged.
+- **Why:** YAML is the product of the editor, and the preview and export built next need output GitHub will accept.
+
 ### feature-8: Inspector
 
 - **What:** Added the property inspector for the workflow name, the trigger, jobs and steps. Edits show up on the canvas immediately, and renaming a job rewrites the `needs` that point to it.
