@@ -2,6 +2,11 @@
 
 ## Features
 
+### feature-8: Inspector
+
+- **What:** Added the property inspector for the workflow name, the trigger, jobs and steps. Edits show up on the canvas immediately, and renaming a job rewrites the `needs` that point to it.
+- **Why:** The canvas could only create and connect jobs; commands, runners and triggers had to be editable before the YAML preview can be useful.
+
 ### feature-7: Canvas
 
 - **What:** Added the workflow canvas with a trigger node, job nodes and a toolbar to add jobs and fit the view. Jobs can be connected, moved, selected and deleted, replacing the Vite template screen.
