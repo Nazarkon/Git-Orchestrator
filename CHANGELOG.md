@@ -2,6 +2,11 @@
 
 ## Features
 
+### feature-10: Architecture scaffold
+
+- **What:** Added the architecture, spec and agent instruction documents and the context maps, a Makefile, and a lint rule with tests that blocks forbidden imports between Workflow Authoring and Canvas.
+- **Why:** Later features are built in separate agent sessions, which need the boundaries written down and checked automatically.
+
 ### feature-9: YAML generation
 
 - **What:** Added the conversion from the workflow graph to GitHub Actions YAML, leaving canvas-only data out. Tests check the output against the SchemaStore workflow schema and that tricky strings survive unchanged.

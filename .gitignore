@@ -5,7 +5,12 @@
 .env.*
 
 # Local docs (temporary)
-docs/
+docs/*
+!docs/bc-map.md
+!docs/architecture-map.md
+
+# Local session logs
+.claude/instructions-loaded.jsonl
 
 # OS / tool artifacts
 .DS_Store
