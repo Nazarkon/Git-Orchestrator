@@ -3,6 +3,7 @@ pnpm-lock.yaml
 docs
 .claude
 CLAUDE.md
+AGENTS.md
 .notes/
 .superpowers/
 tests/schema/
